@@ -1,0 +1,2052 @@
+To launch **NIRAJ SmartStudy AI** immediately without any terminal setup, here is the **complete, single-file ready-to-run `index.html`** (powered by **React 18 + Tailwind CSS**) containing the entire live website, all 6 interactive feature modals, HTML5 video player, lightbox gallery, bilingual `EN / हिंदी` engine, and the complete form-based **Admin Control Room**.
+
+### How to Launch Right Now (2 Options)
+
+1. **Instant Launch (10 Seconds, No Install Needed):**
+   - Copy the code below into a file named `index.html`.
+   - Double-click `index.html` to open it in Chrome / Edge / Android Browser—or drag & drop the folder containing `index.html` onto **[Netlify Drop](https://app.netlify.com/drop)** to get a live public URL immediately.
+2. **Production Vite + TypeScript Build (from previous message):**
+   ```bash
+   npm create vite@latest niraj-smartstudy-ai -- --template react-ts
+   cd niraj-smartstudy-ai
+   npm install lucide-react
+   npm install -D tailwindcss postcss autoprefixer
+   npm run dev
+   ```
+
+---
+
+### Complete Ready-to-Run `index.html`
+
+```html
+<!doctype html>
+<html lang="hi" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIRAJ SmartStudy AI — Learn Smarter. Explore More. Grow Further.</title>
+    <meta
+      name="description"
+      content="NIRAJ SmartStudy AI — एक आधुनिक AI-powered learning platform। AI Study Assistant, Smart Scan, Voice Explain Mode, 129+ Languages Translation, Smart Quiz & Knowledge Lab."
+    />
+    <meta name="theme-color" content="#050811" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              scanline: {
+                '0%': { top: '8%' },
+                '50%': { top: '86%' },
+                '100%': { top: '8%' },
+              },
+            },
+            animation: {
+              float: 'float 6s ease-in-out infinite',
+              scanline: 'scanline 2.2s linear infinite',
+            },
+          },
+        },
+      };
+    </script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        background-color: #050811;
+        color: #f1f5f9;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+      .glass-card {
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.74), rgba(10, 17, 40, 0.58));
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(56, 189, 248, 0.16);
+      }
+      .glass-card-hover {
+        transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .glass-card-hover:hover {
+        transform: translateY(-4px);
+        border-color: rgba(56, 189, 248, 0.48);
+        box-shadow: 0 18px 45px -16px rgba(37, 99, 235, 0.38);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 48%, #2563eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .bg-grid-pattern {
+        background-image:
+          linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .admin-input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(51, 65, 85, 0.9);
+        border-radius: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.8125rem;
+        color: #f8fafc;
+        outline: none;
+        transition: border-color 0.2s ease;
+      }
+      .admin-input:focus {
+        border-color: #38bdf8;
+      }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: #050811; }
+      ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    </style>
+  </head>
+  <body class="bg-[#050811] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      /* ---------------- Crisp Built-in Lucide-Style SVG Icons ---------------- */
+      const Icon = ({ name, className = 'w-5 h-5' }) => {
+        const paths = {
+          bot: (
+            <>
+              <path d="M12 8V4H8" />
+              <rect width="16" height="12" x="4" y="8" rx="2" />
+              <path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
+            </>
+          ),
+          scan: (
+            <>
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+              <path d="M7 12h10" />
+            </>
+          ),
+          volume: (
+            <>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </>
+          ),
+          languages: (
+            <>
+              <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+            </>
+          ),
+          trophy: (
+            <>
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </>
+          ),
+          book: (
+            <>
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </>
+          ),
+          download: (
+            <>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </>
+          ),
+          external: (
+            <>
+              <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </>
+          ),
+          arrowRight: <path d="M5 12h14M12 5l7 7-7 7" />,
+          arrowLeft: <path d="M19 12H5M12 19l-7-7 7-7" />,
+          arrowUp: <path d="m5 12 7-7 7 7M12 19V5" />,
+          arrowUpRight: <path d="M7 7h10v10M7 17 17 7" />,
+          globe: (
+            <>
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+            </>
+          ),
+          settings: (
+            <>
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z" />
+            </>
+          ),
+          menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+          x: <path d="M18 6 6 18M6 6l12 12" />,
+          sparkles: <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />,
+          mic: (
+            <>
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+            </>
+          ),
+          camera: (
+            <>
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
+            </>
+          ),
+          play: <polygon points="6 3 20 12 6 21 6 3" />,
+          pause: <><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></>,
+          send: <><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></>,
+          check: <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></>,
+          flame: <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />,
+          zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
+          film: (
+            <>
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4" />
+            </>
+          ),
+          calendar: (
+            <>
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </>
+          ),
+          mail: (
+            <>
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </>
+          ),
+          message: <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />,
+          pin: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>,
+          shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
+          file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" x2="8" y1="13" y2="13" /><line x1="16" x2="8" y1="17" y2="17" /></>,
+          save: <><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" /></>,
+          upload: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></>,
+          trash: <><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></>,
+          plus: <path d="M12 5v14M5 12h14" />,
+          rotate: <><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></>,
+          chevronLeft: <path d="m15 18-6-6 6-6" />,
+          chevronRight: <path d="m9 18 6-6-6-6" />,
+          home: <><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></>,
+        };
+
+        return (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={className}
+            aria-hidden="true"
+          >
+            {paths[name] || null}
+          </svg>
+        );
+      };
+
+      /* ---------------- Default Site Configuration ---------------- */
+      const STORAGE_KEY = 'niraj_smartstudy_ai_site_config_v1';
+
+      const DEFAULT_CONFIG = {
+        appInfo: {
+          appName: 'NIRAJ SmartStudy AI',
+          tagline: {
+            hi: 'स्मार्ट शिक्षा, नई सोच और बेहतर भविष्य।',
+            en: 'Learn Smarter. Explore More. Grow Further.',
+          },
+          heroHeadline: {
+            hi: 'भविष्य की पढ़ाई, अब AI के साथ।',
+            en: 'The future of learning, powered by AI.',
+          },
+          heroSubtext: {
+            hi: 'एक आधुनिक AI-powered learning platform, जो विद्यार्थियों को सीखने, समझने और नई जानकारियाँ प्राप्त करने में सहायता करता है।',
+            en: 'A modern AI-powered learning platform designed to help students understand concepts clearly, practice smarter, and discover new knowledge every day.',
+          },
+          downloadUrl: 'https://indusapp.store/6xf125fd',
+          logoUrl: '',
+          heroScreenshotUrl: '',
+          demoVideoUrl: '',
+          demoVideoCaption: {
+            hi: 'NIRAJ SmartStudy AI ऐप का लाइव डेमो देखें और जानें कि AI आपकी पढ़ाई को कैसे आसान बनाता है।',
+            en: 'Watch how NIRAJ SmartStudy AI works inside the Android app to make everyday studying faster and clearer.',
+          },
+        },
+        features: [
+          {
+            id: 'ai-study-assistant',
+            demoType: 'ai-assistant',
+            icon: 'bot',
+            available: true,
+            title: { hi: 'लाइव AI स्टडी असिस्टेंट', en: 'AI Study Assistant' },
+            badge: { hi: 'टेक्स्ट एवं लाइव वॉइस', en: 'Text & Live Voice' },
+            summary: {
+              hi: 'विद्यार्थियों के सवालों को समझने और उत्तर प्राप्त करने में सहायता।',
+              en: 'Understand complex student doubts and receive clear, structured answers anytime.',
+            },
+            description: {
+              hi: 'लाइव AI स्टडी असिस्टेंट के साथ विद्यार्थी अपने किसी भी विषय के सवाल टाइप करके या बोलकर पूछ सकते हैं और अपनी पसंदीदा भाषा (हिंदी, Hinglish या English) में सरल और सटीक व्याख्या प्राप्त कर सकते हैं।',
+              en: 'Students can ask doubts from any subject via text or real-time voice conversation and receive easy-to-understand explanations in their preferred language.',
+            },
+            steps: [
+              { hi: 'ऐप के होम स्क्रीन से "Talk to NIRAJ AI" या "Ask" टूल चुनें।', en: 'Open "Talk to NIRAJ AI" or "Ask" directly from the app home screen.' },
+              { hi: 'अपना सवाल टाइप करें या माइक दबाकर सीधे बोलकर पूछें।', en: 'Type your study doubt or tap the mic to start a live voice session.' },
+              { hi: 'अपनी पसंदीदा भाषा में सरल, स्टेप-बाय-स्टेप उत्तर पढ़ें या सुनें।', en: 'Get instant, easy-to-follow explanations tailored to your school level.' },
+            ],
+          },
+          {
+            id: 'smart-scan',
+            demoType: 'smart-scan',
+            icon: 'scan',
+            available: true,
+            title: { hi: 'फोटो स्कैन और हल (Smart Scan)', en: 'Smart Scan & Solve' },
+            badge: { hi: 'इंस्टेंट कैमरा स्कैन', en: 'Instant Photo Scan' },
+            summary: {
+              hi: 'स्कैनिंग के माध्यम से अध्ययन सामग्री के साथ काम करने की सुविधा।',
+              en: 'Capture textbook questions or handwritten notes and get step-by-step solutions.',
+            },
+            description: {
+              hi: 'किताब के प्रश्न या कॉपी के नोट्स को टाइप करने की आवश्यकता नहीं। बस फोटो खींचें या अपलोड करें—Smart Scan टेक्स्ट को पहचानता है और पूरा हल आसान चरणों में दिखाता है।',
+              en: 'Capture or upload a textbook question—Smart Scan extracts the problem and walks you through the complete solution step by step.',
+            },
+            steps: [
+              { hi: 'किताब के सवाल या अध्ययन सामग्री की साफ फोटो लें या गैलरी से चुनें।', en: 'Capture a clear photo of a textbook question or upload from gallery.' },
+              { hi: 'AI स्वचालित रूप से प्रश्न के टेक्स्ट और समीकरण को स्कैन व एक्सट्रैक्ट करता है।', en: 'AI scans the image and extracts the text or equation automatically.' },
+              { hi: 'स्टेप-बाय-स्टेप स्पष्टीकरण और अंतिम उत्तर तुरंत स्क्रीन पर प्राप्त करें।', en: 'View the structured, step-by-step explanation immediately on screen.' },
+            ],
+          },
+          {
+            id: 'voice-learning',
+            demoType: 'voice-learning',
+            icon: 'volume',
+            available: true,
+            title: { hi: 'वॉइस एक्सप्लेन मोड (Voice Learning)', en: 'Voice Explain Mode' },
+            badge: { hi: 'ऑडियो लर्निंग', en: 'Audio Explanations' },
+            summary: {
+              hi: 'आवाज के माध्यम से सीखने और जानकारी समझने की सुविधा।',
+              en: 'Type or choose any topic and listen to natural audio explanations at your own pace.',
+            },
+            description: {
+              hi: 'वॉइस एक्सप्लेन मोड में किसी भी टॉपिक, वैज्ञानिक, महापुरुष या अध्याय का नाम लिखें। AI आपको हिंदी, Hinglish या English में स्पष्ट आवाज के साथ पूरा विषय समझाएगा।',
+              en: 'Enter any topic or notable figure in Voice Explain Mode and listen to clear voice explanations in Hindi, Hinglish, or English.',
+            },
+            steps: [
+              { hi: 'Voice Explain Mode खोलें और भाषा (Hindi / Hinglish / English) चुनें।', en: 'Open Voice Explain Mode and choose Hindi, Hinglish, or English.' },
+              { hi: 'किसी भी टॉपिक या नाम को लिखें या सुझावों में से चुनें।', en: 'Type any topic or name, or select from popular study topics.' },
+              { hi: 'प्ले बटन दबाएं और अपनी गति से ऑडियो स्पष्टीकरण सुनें व नोट्स सेव करें।', en: 'Tap Play to listen to natural audio narration and save notes.' },
+            ],
+          },
+          {
+            id: 'smart-translation',
+            demoType: 'smart-translation',
+            icon: 'languages',
+            available: true,
+            title: { hi: 'स्मार्ट अनुवाद (129+ भाषाएँ)', en: 'Smart Translation (129+ Languages)' },
+            badge: { hi: '129+ भाषा समर्थन', en: '129+ Languages' },
+            summary: {
+              hi: 'भाषा संबंधी सहायता और अनुवाद।',
+              en: 'Translate study materials instantly across Hindi, English, and 129+ languages.',
+            },
+            description: {
+              hi: 'कठिन अंग्रेजी नोट्स या अन्य भाषाओं की अध्ययन सामग्री को तुरंत अपनी मातृभाषा में समझें। 129+ भाषाओं के समर्थन के साथ भाषा अब सीखने में बाधा नहीं रहेगी।',
+              en: 'Translate textbook paragraphs, definitions, and notes instantly between Hindi, English, and over 129 global & regional languages.',
+            },
+            steps: [
+              { hi: 'अध्ययन सामग्री का टेक्स्ट पेस्ट करें या स्कैन किया गया अंश चुनें।', en: 'Paste or import scanned study material into Smart Translation.' },
+              { hi: '129+ उपलब्ध भाषाओं में से अपनी लक्ष्य भाषा चुनें।', en: 'Select your target language from 129+ supported languages.' },
+              { hi: 'सटीक शैक्षिक संदर्भ के साथ तुरंत अनुवाद पढ़ें और कॉपी करें।', en: 'Read the educational translation instantly and copy or save it.' },
+            ],
+          },
+          {
+            id: 'smart-quiz',
+            demoType: 'smart-quiz',
+            icon: 'trophy',
+            available: true,
+            title: { hi: 'स्मार्ट क्विज़ सिस्टम (Smart Quiz)', en: 'Smart Quiz System' },
+            badge: { hi: 'XP और डेली स्ट्रीक', en: 'XP & Study Streaks' },
+            summary: {
+              hi: 'अभ्यास और ज्ञान जाँचने के लिए क्विज सिस्टम।',
+              en: 'Practice topic-based quizzes with instant checking, XP rewards, and study streaks.',
+            },
+            description: {
+              hi: 'अपनी तैयारी को परखने के लिए विषय और कक्षा के अनुसार अभ्यास क्विज़ हल करें। हर उत्तर की तुरंत जाँच होती है और नियमित अभ्यास से XP व Daily Streak बढ़ती है।',
+              en: 'Test your knowledge with topic-focused quizzes matched to your class level, instant answer verification, XP rewards, and streaks.',
+            },
+            steps: [
+              { hi: 'अपना कक्षा स्तर (Class 1–12 या College) और विषय चुनें।', en: 'Select your class level and target subject.' },
+              { hi: 'बहुविकल्पीय प्रश्नों का उत्तर दें और तुरंत सही व्याख्या देखें।', en: 'Answer questions and view immediate answer checking & explanations.' },
+              { hi: 'नियमित अभ्यास से XP अर्जित करें और अपनी Study Streak बनाए रखें।', en: 'Earn XP rewards and keep your daily study streak growing.' },
+            ],
+          },
+          {
+            id: 'knowledge-lab',
+            demoType: 'knowledge-lab',
+            icon: 'book',
+            available: true,
+            title: { hi: 'नॉलेज लैब (Knowledge Lab)', en: 'Knowledge Lab & Smart Notes' },
+            badge: { hi: 'व्यवस्थित अध्ययन व नोट्स', en: 'Structured Study & Notes' },
+            summary: {
+              hi: 'विभिन्न विषयों की जानकारी प्राप्त करने के लिए AI-powered learning experience।',
+              en: 'Explore Science, Math, and General Knowledge with organized custom study notes.',
+            },
+            description: {
+              hi: 'विज्ञान, गणित, सामान्य ज्ञान और अन्य विषयों के महत्वपूर्ण कॉन्सेप्ट्स को व्यवस्थित तरीके से समझें और अपने खुद के Smart Study Notes बनाकर सुरक्षित रखें।',
+              en: 'Explore structured concepts across Science, Mathematics, and General Knowledge, and create & organize your own custom Study Notes.',
+            },
+            steps: [
+              { hi: 'विज्ञान, गणित, सामान्य ज्ञान या अपनी पसंद का विषय एक्सप्लोर करें।', en: 'Browse structured topics across Science, Math, and General Knowledge.' },
+              { hi: 'AI की मदद से कठिन सिद्धांतों का सरल सारांश प्राप्त करें।', en: 'Generate clear, concise summaries for any chapter or concept.' },
+              { hi: 'महत्वपूर्ण बिंदुओं को "Create Study Note" में विषयवार सेव करें।', en: 'Save key notes organized by subject for effortless revision.' },
+            ],
+          },
+        ],
+        screenshots: [
+          {
+            id: 'screen-home',
+            title: { hi: 'होम डैशबोर्ड व क्विक टूल्स', en: 'Home Dashboard & Quick Tools' },
+            caption: { hi: 'Live AI Assistant, Study Streak, XP और सभी AI टूल्स एक ही स्क्रीन पर।', en: 'Access Live AI Assistant, streak, XP, and quick study tools in one tap.' },
+            imageUrl: '',
+            builtinScreen: 'home',
+          },
+          {
+            id: 'screen-voice',
+            title: { hi: 'वॉइस एक्सप्लेन मोड', en: 'Voice Explain Mode' },
+            caption: { hi: 'किसी भी विषय या नाम को लिखें और AI की आवाज में पूरा विवरण सुनें।', en: 'Type any topic or name and listen to structured AI voice explanations.' },
+            imageUrl: '',
+            builtinScreen: 'voice',
+          },
+          {
+            id: 'screen-level',
+            title: { hi: 'कक्षा स्तर चयन', en: 'Select Your Level' },
+            caption: { hi: 'Class 1 से 12 और College तक के विद्यार्थियों के लिए अनुकूलित अनुभव।', en: 'Tailored learning path from Class 1–12 through College & higher education.' },
+            imageUrl: '',
+            builtinScreen: 'level',
+          },
+          {
+            id: 'screen-notes',
+            title: { hi: 'स्मार्ट स्टडी नोट्स', en: 'Create Study Notes' },
+            caption: { hi: 'अध्ययन के दौरान अपने नोट्स विषयवार बनाएं और सुरक्षित रखें।', en: 'Write, categorize, and store personal study notes cleanly by subject.' },
+            imageUrl: '',
+            builtinScreen: 'notes',
+          },
+        ],
+        announcements: [
+          {
+            id: 'ann-indus',
+            type: 'announcement',
+            version: 'Indus Appstore',
+            date: '2025-05-01',
+            published: true,
+            title: { hi: 'NIRAJ SmartStudy AI अब Indus Appstore पर उपलब्ध है!', en: 'NIRAJ SmartStudy AI is Live on Indus Appstore!' },
+            summary: { hi: 'Android विद्यार्थियों के लिए आधिकारिक डाउनलोड लिंक लाइव हो चुका है।', en: 'Download the official Android application directly from Indus Appstore.' },
+            content: {
+              hi: 'NIRAJ SmartStudy AI का आधिकारिक Android ऐप अब Indus Appstore पर उपलब्ध है। विद्यार्थी अब लाइव AI स्टडी असिस्टेंट, स्मार्ट स्कैन, वॉइस एक्सप्लेन मोड, 129+ भाषाओं में स्मार्ट अनुवाद, स्मार्ट क्विज़ और नॉलेज लैब का लाभ अपने स्मार्टफोन पर सीधे उठा सकते हैं।',
+              en: 'NIRAJ SmartStudy AI is officially available for Android on Indus Appstore. Explore Live AI Study Assistant, Smart Scan & Solve, Voice Explain Mode, 129+ Languages Translation, Smart Quiz, and Knowledge Lab directly on your smartphone.',
+            },
+          },
+          {
+            id: 'upd-voice',
+            type: 'update',
+            version: 'v2.1 Update',
+            date: '2025-05-12',
+            published: true,
+            title: { hi: 'बेहतर Voice Explain Mode और Smart Notes स्टोरेज', en: 'Enhanced Voice Explain Mode & Smart Notes Storage' },
+            summary: { hi: 'हिंदी, Hinglish और English में स्पष्ट ऑडियो स्पष्टीकरण तथा त्वरित नोट्स सेव करने की सुविधा।', en: 'Clearer Hindi, Hinglish & English voice explanations with instant note saving.' },
+            content: {
+              hi: 'नए अपडेट में Voice Explain Mode को और अधिक सरल और तेज़ बनाया गया है। अब विद्यार्थी किसी भी विषय या प्रसिद्ध व्यक्तित्व का नाम लिखकर Hindi, Hinglish या English में ऑडियो व्याख्या सुन सकते हैं और उसी स्क्रीन से उसे अपने Smart Study Notes में सुरक्षित कर सकते हैं।',
+              en: 'This update improves Voice Explain Mode speed and clarity across Hindi, Hinglish, and English. Search any topic, listen to structured audio explanations, and save notes directly into Smart Study Notes.',
+            },
+          },
+          {
+            id: 'ann-wa',
+            type: 'announcement',
+            version: 'Community',
+            date: '2025-05-18',
+            published: true,
+            title: { hi: 'आधिकारिक WhatsApp Channel से जुड़ें', en: 'Join the Official WhatsApp Channel' },
+            summary: { hi: 'नए फीचर्स, अध्ययन टिप्स और ऐप अपडेट्स सबसे पहले प्राप्त करें।', en: 'Receive direct app release notes, feature tips, and official announcements.' },
+            content: {
+              hi: 'NIRAJ SmartStudy AI के नए अपडेट्स, उपयोगी AI लर्निंग टिप्स और महत्वपूर्ण घोषणाओं के लिए हमारे आधिकारिक WhatsApp Channel को फॉलो करें। सुझावों के लिए nirajsmartstudy.ai@gmail.com पर संपर्क करें।',
+              en: 'Follow the official NIRAJ SmartStudy AI WhatsApp Channel for release alerts, new study tools, and learning tips. Share suggestions anytime at nirajsmartstudy.ai@gmail.com.',
+            },
+          },
+        ],
+        developer: {
+          name: 'Niraj Kumar Kannaujiya',
+          role: { hi: 'संस्थापक एवं डेवलपर, NIRAJ SmartStudy AI', en: 'Founder & Developer, NIRAJ SmartStudy AI' },
+          location: { hi: 'वाराणसी, भारत', en: 'Varanasi, India' },
+          institution: "PM Shri Government Queen's Inter College, Varanasi",
+          bio: {
+            hi: 'वाराणसी, भारत से एक विद्यार्थी डेवलपर, जो हर छात्र के लिए द्विभाषी (हिंदी और अंग्रेजी) एवं AI-संचालित शिक्षा को सरल, सुलभ और प्रभावी बनाने के उद्देश्य से NIRAJ SmartStudy AI का निर्माण कर रहे हैं।',
+            en: 'Student developer from Varanasi, India, building NIRAJ SmartStudy AI to make bilingual, AI-powered learning accessible and simple for every student.',
+          },
+          photoUrl: '',
+          email: 'nirajsmartstudy.ai@gmail.com',
+          whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb9XJNQADTOAttfJPD16',
+        },
+        legal: {
+          privacyPolicy: {
+            hi: 'अंतिम अपडेट: 2025\n\n1. परिचय\nNIRAJ SmartStudy AI विद्यार्थियों की गोपनीयता का पूर्ण सम्मान करता है।\n\n2. एकत्रित जानकारी\nकेवल बेहतर अध्ययन अनुभव (भाषा प्राथमिकता, कक्षा स्तर, और आपके स्टडी नोट्स) के लिए न्यूनतम प्राथमिकताएँ सहेजी जाती हैं। वेबसाइट Admin Control Room के बदलाव आपके ब्राउज़र के LocalStorage में सुरक्षित रहते हैं।\n\n3. डेटा सुरक्षा\nहम विद्यार्थियों का व्यक्तिगत डेटा किसी तृतीय पक्ष को नहीं बेचते।\n\n4. संपर्क\nकिसी भी प्रश्न के लिए ईमेल करें: nirajsmartstudy.ai@gmail.com',
+            en: 'Last Updated: 2025\n\n1. Introduction\nNIRAJ SmartStudy AI respects the privacy of every student and visitor.\n\n2. Information Used\nOnly minimal preferences needed to personalize learning (language preference, class level, and saved study notes) are stored. Website Admin Control Room updates persist locally in your browser localStorage.\n\n3. Student Safety\nWe never sell student personal information to third parties.\n\n4. Contact\nFor privacy inquiries, email: nirajsmartstudy.ai@gmail.com',
+          },
+          termsAndConditions: {
+            hi: 'अंतिम अपडेट: 2025\n\n1. स्वीकृति\nNIRAJ SmartStudy AI वेबसाइट और Android एप्लिकेशन का उपयोग करके आप इन नियमों से सहमत होते हैं।\n\n2. शैक्षिक उद्देश्य\nयह ऐप एक सहायक AI स्टडी कंपैनियन है। परीक्षाओं की तैयारी के लिए विद्यार्थियों को पाठ्यपुस्तकों और शिक्षकों के मार्गदर्शन से उत्तर सत्यापित करने की सलाह दी जाती है।\n\n3. बौद्धिक संपदा\nNIRAJ SmartStudy AI का नाम, लोगो और डिज़ाइन Niraj Kumar Kannaujiya की संपत्ति हैं।\n\n4. संपर्क\nnirajsmartstudy.ai@gmail.com',
+            en: 'Last Updated: 2025\n\n1. Acceptance\nBy using the NIRAJ SmartStudy AI official website or Android app, you agree to these Terms & Conditions.\n\n2. Educational Purpose\nNIRAJ SmartStudy AI is an AI study companion. Students are advised to verify exam preparation with textbooks and teachers.\n\n3. Intellectual Property\nThe brand name, logo, and design belong to Founder & Developer Niraj Kumar Kannaujiya.\n\n4. Contact\nnirajsmartstudy.ai@gmail.com',
+          },
+        },
+      };
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_CONFIG;
+          const parsed = JSON.parse(raw);
+          return {
+            appInfo: { ...DEFAULT_CONFIG.appInfo, ...parsed.appInfo },
+            features: parsed.features?.length ? parsed.features : DEFAULT_CONFIG.features,
+            screenshots: parsed.screenshots?.length ? parsed.screenshots : DEFAULT_CONFIG.screenshots,
+            announcements: parsed.announcements ?? DEFAULT_CONFIG.announcements,
+            developer: { ...DEFAULT_CONFIG.developer, ...parsed.developer },
+            legal: { ...DEFAULT_CONFIG.legal, ...parsed.legal },
+          };
+        } catch {
+          return DEFAULT_CONFIG;
+        }
+      }
+
+      /* ---------------- Brand Logo & Authentic Screen Previews ---------------- */
+      const AppLogo = ({ logoUrl, size = 'md', className = '' }) => {
+        const dims = size === 'sm' ? 'w-9 h-9' : size === 'lg' ? 'w-16 h-16' : 'w-11 h-11';
+        if (logoUrl) {
+          return (
+            <img
+              src={logoUrl}
+              alt="NIRAJ SmartStudy AI Logo"
+              className={`${dims} rounded-full object-cover ring-2 ring-sky-400/50 shadow-lg shadow-sky-500/20 ${className}`}
+            />
+          );
+        }
+        return (
+          <div className={`${dims} relative rounded-full bg-gradient-to-br from-[#081229] via-[#0B1C42] to-[#050811] p-[2px] ring-1 ring-sky-400/50 shadow-lg shadow-sky-500/25 flex items-center justify-center shrink-0 ${className}`}>
+            <svg viewBox="0 0 100 100" className="w-full h-full rounded-full">
+              <defs>
+                <linearGradient id="nsRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#38BDF8" />
+                  <stop offset="55%" stopColor="#2563EB" />
+                  <stop offset="100%" stopColor="#F59E0B" />
+                </linearGradient>
+                <linearGradient id="nsBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#7DD3FC" />
+                  <stop offset="100%" stopColor="#1D4ED8" />
+                </linearGradient>
+                <linearGradient id="nsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FDE68A" />
+                  <stop offset="100%" stopColor="#D97706" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="#060D1F" stroke="url(#nsRing)" strokeWidth="4" />
+              <path d="M28 31 Q50 22 72 31 L68 38 Q50 31 32 38 Z" fill="#38BDF8" fillOpacity="0.28" stroke="#7DD3FC" strokeWidth="1.5" />
+              <path d="M50 13 L51.8 18.2 L57 20 L51.8 21.8 L50 27 L48.2 21.8 L43 20 L48.2 18.2 Z" fill="#A855F7" />
+              <text x="33" y="67" textAnchor="middle" fontSize="36" fontWeight="800" fill="url(#nsBlue)">N</text>
+              <text x="66" y="67" textAnchor="middle" fontSize="36" fontWeight="800" fill="url(#nsGold)">S</text>
+              <text x="50" y="84" textAnchor="middle" fontSize="8.5" fontWeight="700" letterSpacing="1.5" fill="#E0F2FE">SMART AI</text>
+            </svg>
+          </div>
+        );
+      };
+
+      const BuiltinPhoneScreen = ({ screen }) => {
+        if (screen === 'voice') {
+          return (
+            <div className="w-full h-full bg-[#090D16] text-white flex flex-col justify-between p-4 select-none">
+              <div>
+                <div className="flex items-center justify-between text-slate-400 mb-3">
+                  <Icon name="chevronLeft" className="w-4 h-4" />
+                  <span className="text-[11px] font-semibold text-sky-400">NIRAJ SmartStudy AI</span>
+                  <Icon name="sparkles" className="w-4 h-4 text-sky-400" />
+                </div>
+                <div className="text-center mb-3">
+                  <h4 className="text-sm font-bold">Voice Explain Mode</h4>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Kuchh bhi likhein — AI voice mein samjhayega</p>
+                </div>
+                <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 mb-3">
+                  <div className="flex gap-1.5 mb-2">
+                    <span className="px-2 py-0.5 rounded bg-blue-600 text-[9px] font-semibold">HINDI</span>
+                    <span className="px-2 py-0.5 rounded bg-slate-800 text-[9px] text-slate-400">HINGLISH</span>
+                    <span className="px-2 py-0.5 rounded bg-slate-800 text-[9px] text-slate-400">ENGLISH</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-[10px] text-slate-400 truncate">Dr. A.P.J. Abdul Kalam</div>
+                    <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
+                      <Icon name="mic" className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-4 text-center shadow-lg">
+                  <div className="w-10 h-10 rounded-full bg-white/15 mx-auto flex items-center justify-center mb-2">
+                    <Icon name="volume" className="w-5 h-5 text-white" />
+                  </div>
+                  <p className="text-xs font-bold">Dr. A.P.J. Abdul Kalam</p>
+                  <p className="text-[9.5px] text-blue-100/80 mb-3">Tap play to listen</p>
+                  <div className="w-full h-1 rounded-full bg-white/25 overflow-hidden mb-3">
+                    <div className="w-2/5 h-full bg-white rounded-full" />
+                  </div>
+                  <div className="w-9 h-9 rounded-full bg-white text-blue-600 mx-auto flex items-center justify-center">
+                    <Icon name="play" className="w-4 h-4 ml-0.5" />
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2 border-t border-slate-800 grid grid-cols-4 text-center text-[8px] text-slate-500">
+                <span className="text-sky-400 font-bold">HOME</span><span>NOTES</span><span>ASK</span><span>SETTINGS</span>
+              </div>
+            </div>
+          );
+        }
+
+        if (screen === 'level') {
+          return (
+            <div className="w-full h-full bg-[#090D16] text-white flex flex-col justify-between p-4 select-none">
+              <div>
+                <div className="text-center mb-3">
+                  <h4 className="text-sm font-bold">Select Your Level</h4>
+                  <p className="text-[10px] text-slate-400">Step 1: Choose your school level</p>
+                </div>
+                <div className="space-y-2">
+                  {[
+                    ['Class 1 to 5', 'Primary School', false],
+                    ['Class 6 to 8', 'Middle School', false],
+                    ['Class 9 to 10', 'High School', true],
+                    ['Class 11 to 12', 'Intermediate', false],
+                    ['College / Other', 'Higher Education', false],
+                  ].map(([title, sub, active]) => (
+                    <div key={title} className={`rounded-xl px-3 py-2 border ${active ? 'bg-blue-600/20 border-sky-400/70' : 'bg-slate-900/70 border-slate-800'}`}>
+                      <p className="text-[11px] font-semibold">{title}</p>
+                      <p className="text-[9px] text-slate-400">{sub}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 py-2 text-center text-[11px] font-semibold">Continue</div>
+              </div>
+              <div className="pt-2 border-t border-slate-800 grid grid-cols-4 text-center text-[8px] text-slate-500">
+                <span className="text-sky-400 font-bold">HOME</span><span>NOTES</span><span>ASK</span><span>SETTINGS</span>
+              </div>
+            </div>
+          );
+        }
+
+        if (screen === 'notes') {
+          return (
+            <div className="w-full h-full bg-[#090D16] text-white flex flex-col justify-between p-4 select-none">
+              <div className="my-auto rounded-2xl bg-slate-900/95 border border-slate-700/80 p-3.5 shadow-xl space-y-2.5 text-left">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold">Create Study Note</span>
+                  <span className="text-xs text-slate-400">×</span>
+                </div>
+                <div>
+                  <p className="text-[8.5px] uppercase text-slate-400 mb-1">Note Title</p>
+                  <div className="rounded-lg bg-slate-950 border border-slate-800 px-2.5 py-1.5 text-[10px]">Newton's Laws of Motion</div>
+                </div>
+                <div>
+                  <p className="text-[8.5px] uppercase text-slate-400 mb-1">Subject</p>
+                  <div className="rounded-lg bg-slate-950 border border-slate-800 px-2.5 py-1.5 text-[10px] text-sky-300">Physics / Science</div>
+                </div>
+                <div>
+                  <p className="text-[8.5px] uppercase text-slate-400 mb-1">Note Content</p>
+                  <div className="rounded-lg bg-slate-950 border border-slate-800 px-2.5 py-2 text-[9.5px] text-slate-400 min-h-[70px]">
+                    1st Law: An object stays at rest or in uniform motion unless acted upon by an external force...
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <div className="rounded-lg bg-slate-800 py-1.5 text-center text-[10px] text-slate-300">Cancel</div>
+                  <div className="rounded-lg bg-blue-600 py-1.5 text-center text-[10px] font-semibold">Save Note</div>
+                </div>
+              </div>
+              <div className="pt-2 border-t border-slate-800 grid grid-cols-4 text-center text-[8px] text-slate-500">
+                <span>HOME</span><span className="text-sky-400 font-bold">NOTES</span><span>ASK</span><span>SETTINGS</span>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <div className="w-full h-full bg-[#090D16] text-white flex flex-col justify-between p-4 select-none">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <AppLogo size="sm" className="!w-7 !h-7" />
+                  <span className="text-[10px] font-bold text-sky-300">NIRAJ AI</span>
+                </div>
+                <span className="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-medium">SmartStudy</span>
+              </div>
+              <div className="mb-3">
+                <p className="text-sm font-bold">Welcome back, Student!</p>
+                <p className="text-[10px] text-slate-400">Ready to study today?</p>
+                <div className="flex items-center gap-2 mt-2">
+                  <span className="inline-flex items-center gap-1 text-[9.5px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">Study Streak</span>
+                  <span className="inline-flex items-center gap-1 text-[9.5px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">Smart XP</span>
+                </div>
+              </div>
+              <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-[#11192D] to-slate-900 border border-amber-500/25 p-3 mb-3">
+                <p className="text-[9px] font-bold text-amber-400 uppercase mb-1">LIVE AI ASSISTANT</p>
+                <p className="text-xs font-bold">Talk to NIRAJ AI</p>
+                <p className="text-[9.5px] text-slate-400 mt-0.5">Instant doubt solving in Hindi & English.</p>
+                <div className="mt-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-[10.5px] py-2 flex items-center justify-center gap-1.5">
+                  Start Live Session <Icon name="mic" className="w-3.5 h-3.5" />
+                </div>
+              </div>
+              <p className="text-[10px] font-semibold text-slate-300 mb-2">Quick Tools</p>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
+                  <p className="text-[10.5px] font-bold text-amber-300">AI Assistant</p>
+                  <p className="text-[8.5px] text-slate-400">Live Talk & Doubt</p>
+                </div>
+                <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
+                  <p className="text-[10.5px] font-bold text-indigo-300">Voice Explain</p>
+                  <p className="text-[8.5px] text-slate-400">Type topic & listen</p>
+                </div>
+                <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
+                  <p className="text-[10.5px] font-bold text-sky-300">Smart Scan</p>
+                  <p className="text-[8.5px] text-slate-400">Solve with photo</p>
+                </div>
+                <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
+                  <p className="text-[10.5px] font-bold text-purple-300">Ask AI</p>
+                  <p className="text-[8.5px] text-slate-400">129+ Languages</p>
+                </div>
+              </div>
+            </div>
+            <div className="pt-2 border-t border-slate-800 grid grid-cols-4 text-center text-[8px] text-slate-500">
+              <span className="text-sky-400 font-bold">HOME</span><span>NOTES</span><span>ASK</span><span>SETTINGS</span>
+            </div>
+          </div>
+        );
+      };
+
+      /* ---------------- Interactive Feature Detail Modal ---------------- */
+      const FeatureModal = ({ feature, lang, downloadUrl, onClose }) => {
+        const [qaIdx, setQaIdx] = useState(0);
+        const [qaInput, setQaInput] = useState('');
+        const [qaCustom, setQaCustom] = useState(null);
+        const [voiceToggle, setVoiceToggle] = useState(false);
+
+        const [scanStage, setScanStage] = useState(0);
+        const [voiceTopic, setVoiceTopic] = useState(0);
+        const [isPlaying, setIsPlaying] = useState(false);
+        const [targetLang, setTargetLang] = useState('hi');
+
+        const [quizPick, setQuizPick] = useState(null);
+        const [xp, setXp] = useState(120);
+        const [streak, setStreak] = useState(3);
+
+        const [labTab, setLabTab] = useState(0);
+        const [savedNotes, setSavedNotes] = useState([]);
+
+        useEffect(() => {
+          setQaCustom(null);
+          setScanStage(0);
+          setQuizPick(null);
+          setIsPlaying(false);
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }, [feature]);
+
+        useEffect(() => {
+          if (!feature) return;
+          const onKey = (e) => e.key === 'Escape' && onClose();
+          window.addEventListener('keydown', onKey);
+          return () => {
+            window.removeEventListener('keydown', onKey);
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          };
+        }, [feature, onClose]);
+
+        if (!feature) return null;
+
+        const qaPresets = [
+          {
+            q: { hi: 'प्रकाश संश्लेषण (Photosynthesis) क्या है?', en: 'What is Photosynthesis?' },
+            a: {
+              hi: 'प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश, जल (H₂O) और कार्बन डाइऑक्साइड (CO₂) से क्लोरोफिल की उपस्थिति में ग्लूकोज़ और ऑक्सीजन (O₂) बनाते हैं।\n6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+              en: 'Photosynthesis is the process by which green plants use sunlight, water (H₂O), and carbon dioxide (CO₂) with chlorophyll to produce glucose and oxygen (O₂).\n6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+            },
+          },
+          {
+            q: { hi: 'पाइथागोरस प्रमेय उदाहरण से समझाएं।', en: 'Explain Pythagoras Theorem.' },
+            a: {
+              hi: 'समकोण त्रिभुज में कर्ण² = आधार² + लम्ब² (c² = a² + b²)। यदि a = 3 cm और b = 4 cm हो, तो c = √(9 + 16) = 5 cm।',
+              en: 'In a right-angled triangle, c² = a² + b². If a = 3 cm and b = 4 cm, then c = √(9 + 16) = 5 cm.',
+            },
+          },
+        ];
+
+        const voiceTopics = [
+          {
+            name: 'Dr. A.P.J. Abdul Kalam',
+            hi: 'डॉ. ए.पी.जे. अब्दुल कलाम भारत के 11वें राष्ट्रपति और महान वैज्ञानिक थे। उन्हें मिसाइल मैन ऑफ इंडिया कहा जाता है।',
+            en: 'Dr. A.P.J. Abdul Kalam was the 11th President of India and an aerospace scientist known as the Missile Man of India.',
+          },
+          {
+            name: 'Black Hole',
+            hi: 'ब्लैक होल अंतरिक्ष का वह क्षेत्र है जहाँ गुरुत्वाकर्षण इतना प्रबल होता है कि प्रकाश भी बाहर नहीं निकल सकता।',
+            en: 'A Black Hole is a region in space where gravity is so strong that even light cannot escape.',
+          },
+          {
+            name: 'Albert Einstein',
+            hi: 'अल्बर्ट आइंस्टीन महान भौतिक विज्ञानी थे जिन्होंने सापेक्षता का सिद्धांत और समीकरण E = mc² दिया।',
+            en: 'Albert Einstein was a theoretical physicist famous for the theory of relativity and E = mc².',
+          },
+        ];
+
+        const translations = {
+          hi: { label: 'हिंदी (Hindi)', text: 'गुरुत्वाकर्षण वह प्राकृतिक बल है जो द्रव्यमान वाली वस्तुओं को एक-दूसरे की ओर आकर्षित करता है और ग्रहों को सूर्य के चारों ओर कक्षा में बनाए रखता है।' },
+          en: { label: 'English', text: 'Gravity is the natural force that pulls objects with mass toward each other, keeping planets in orbit around the Sun.' },
+          mr: { label: 'मराठी (Marathi)', text: 'गुरुत्वाकर्षण हे एक नैसर्गिक बल आहे जे वस्तुमान असलेल्या वस्तूंना एकमेकांकडे खेचते आणि ग्रहांना सूर्याभोवती कक्षेत ठेवते.' },
+          es: { label: 'Español', text: 'La gravedad es la fuerza natural que atrae a los objetos con masa entre sí, manteniendo a los planetas en órbita alrededor del Sol.' },
+        };
+
+        const quizOptions = [
+          { hi: 'माइटोकॉन्ड्रिया (Mitochondria)', en: 'Mitochondria', correct: true },
+          { hi: 'राइबोसोम (Ribosome)', en: 'Ribosome', correct: false },
+          { hi: 'गॉल्जी बॉडी (Golgi Body)', en: 'Golgi Body', correct: false },
+          { hi: 'लाइसोसोम (Lysosome)', en: 'Lysosome', correct: false },
+        ];
+
+        const labSubjects = [
+          {
+            id: 'science',
+            label: { hi: 'विज्ञान', en: 'Science' },
+            topic: { hi: 'न्यूटन के गति के नियम', en: "Newton's Laws of Motion" },
+            summary: { hi: 'प्रथम नियम (जड़त्व), द्वितीय नियम (F = ma), और तृतीय नियम (प्रत्येक क्रिया की समान व विपरीत प्रतिक्रिया)।', en: '1st Law (Inertia), 2nd Law (F = ma), and 3rd Law (Action & Reaction).' },
+          },
+          {
+            id: 'math',
+            label: { hi: 'गणित', en: 'Math' },
+            topic: { hi: 'द्विघात समीकरण सूत्र', en: 'Quadratic Formula' },
+            summary: { hi: 'ax² + bx + c = 0 का हल x = [-b ± √(b² - 4ac)] / 2a द्वारा निकाला जाता है।', en: 'Roots of ax² + bx + c = 0 are found using x = [-b ± √(b² - 4ac)] / 2a.' },
+          },
+          {
+            id: 'gk',
+            label: { hi: 'सामान्य ज्ञान', en: 'General Knowledge' },
+            topic: { hi: 'भारतीय संविधान की मुख्य बातें', en: 'Indian Constitution Essentials' },
+            summary: { hi: '26 नवंबर 1949 को अंगीकृत और 26 जनवरी 1950 को लागू हुआ विश्व का सबसे विस्तृत लिखित संविधान।', en: 'Adopted on 26 Nov 1949 and enforced on 26 Jan 1950 — the longest written constitution.' },
+          },
+        ];
+
+        const toggleVoicePreview = () => {
+          if (isPlaying) {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            setIsPlaying(false);
+            return;
+          }
+          setIsPlaying(true);
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(voiceTopics[voiceTopic][lang]);
+            u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+            u.onend = () => setIsPlaying(false);
+            u.onerror = () => setIsPlaying(false);
+            window.speechSynthesis.speak(u);
+          } else {
+            setTimeout(() => setIsPlaying(false), 3000);
+          }
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md" onClick={onClose}>
+            <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#070D1D] border border-sky-400/30 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+              <div className="sticky top-0 z-10 flex items-start justify-between gap-4 p-5 sm:p-6 bg-[#070D1D]/95 backdrop-blur-md border-b border-slate-800">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-2">
+                    <Icon name="sparkles" className="w-3.5 h-3.5" />
+                    {feature.badge[lang]}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white">{feature.title[lang]}</h3>
+                </div>
+                <button type="button" onClick={onClose} aria-label="Close" className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                  <Icon name="x" className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-5 sm:p-6 space-y-6">
+                <p className="text-slate-300 leading-relaxed text-sm sm:text-base">{feature.description[lang]}</p>
+
+                <div className="grid lg:grid-cols-12 gap-6 items-start">
+                  <div className="lg:col-span-5 space-y-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-sky-400">
+                      {lang === 'hi' ? 'ऐप में यह कैसे काम करता है' : 'How It Works Inside the App'}
+                    </h4>
+                    {feature.steps.map((step, i) => (
+                      <div key={i} className="flex gap-3 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+                        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">0{i + 1}</div>
+                        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{step[lang]}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <div className="rounded-2xl bg-[#050811] border border-sky-500/25 p-4 sm:p-5 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider text-sky-400 inline-flex items-center gap-1.5">
+                          <Icon name="zap" className="w-3.5 h-3.5" />
+                          {lang === 'hi' ? 'इंटरैक्टिव प्रीव्यू' : 'Interactive Preview'}
+                        </span>
+                        <span className="text-[11px] text-slate-400">NIRAJ SmartStudy AI</span>
+                      </div>
+
+                      {feature.demoType === 'ai-assistant' && (
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap gap-2">
+                            {qaPresets.map((p, i) => (
+                              <button
+                                key={i}
+                                type="button"
+                                onClick={() => { setQaIdx(i); setQaCustom(null); }}
+                                className={`text-xs px-3 py-1.5 rounded-full border ${qaIdx === i && !qaCustom ? 'bg-sky-500/20 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-700 text-slate-400'}`}
+                              >
+                                {p.q[lang]}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5 min-h-[150px]">
+                            <div className="flex justify-end">
+                              <div className="rounded-2xl bg-blue-600/30 border border-blue-500/40 px-3 py-2 text-xs text-blue-100">
+                                {qaCustom ? (lang === 'hi' ? 'आपका प्रश्न' : 'Your Question') : qaPresets[qaIdx].q[lang]}
+                              </div>
+                            </div>
+                            <div className="flex gap-2.5">
+                              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-slate-950 flex items-center justify-center shrink-0">
+                                <Icon name="bot" className="w-4 h-4" />
+                              </div>
+                              <div className="rounded-2xl bg-slate-900 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-200 leading-relaxed whitespace-pre-line">
+                                {qaCustom || qaPresets[qaIdx].a[lang]}
+                              </div>
+                            </div>
+                          </div>
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              if (!qaInput.trim()) return;
+                              setQaCustom(
+                                lang === 'hi'
+                                  ? `"${qaInput.trim()}" — NIRAJ SmartStudy AI ऐप में यह सवाल आपकी कक्षा स्तर के अनुसार स्टेप-बाय-स्टेप समझाया जाता है।`
+                                  : `"${qaInput.trim()}" — Inside NIRAJ SmartStudy AI, our live AI assistant explains this step-by-step tailored to your class level.`
+                              );
+                              setQaInput('');
+                            }}
+                            className="flex gap-2"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setVoiceToggle((v) => !v)}
+                              className={`p-2.5 rounded-xl border ${voiceToggle ? 'bg-amber-500 text-slate-950 border-amber-400 animate-pulse' : 'bg-slate-900 text-slate-300 border-slate-700'}`}
+                            >
+                              <Icon name="mic" className="w-4 h-4" />
+                            </button>
+                            <input
+                              value={qaInput}
+                              onChange={(e) => setQaInput(e.target.value)}
+                              placeholder={lang === 'hi' ? 'कोई भी स्टडी सवाल लिखें...' : 'Type any study doubt...'}
+                              className="flex-1 bg-slate-900 border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                            />
+                            <button type="submit" className="p-2.5 rounded-xl bg-sky-500 text-slate-950">
+                              <Icon name="send" className="w-4 h-4" />
+                            </button>
+                          </form>
+                        </div>
+                      )}
+
+                      {feature.demoType === 'smart-scan' && (
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-3 gap-2 text-center">
+                            {[{ hi: '1. फोटो लें', en: '1. Capture' }, { hi: '2. AI स्कैन', en: '2. AI Extract' }, { hi: '3. पूरा हल', en: '3. Solution' }].map((st, idx) => (
+                              <div key={idx} className={`py-2 rounded-xl text-xs font-semibold border ${scanStage === idx ? 'bg-sky-500/20 border-sky-400 text-sky-200' : scanStage > idx ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-400'}`}>
+                                {st[lang]}
+                              </div>
+                            ))}
+                          </div>
+                          <div className="relative rounded-2xl bg-slate-950 border border-slate-800 p-4 min-h-[165px] flex flex-col justify-center overflow-hidden">
+                            {scanStage === 0 && (
+                              <div className="text-center space-y-3">
+                                <div className="mx-auto max-w-xs rounded-xl bg-slate-900 border border-dashed border-sky-400/50 p-3 text-left">
+                                  <p className="text-[10px] text-sky-400 uppercase font-bold mb-1">{lang === 'hi' ? 'सैंपल पाठ्यपुस्तक प्रश्न' : 'Sample Textbook Question'}</p>
+                                  <p className="text-sm font-mono text-white">Solve for x: 2x + 6 = 18</p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => { setScanStage(1); setTimeout(() => setScanStage(2), 1100); }}
+                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 text-xs font-bold"
+                                >
+                                  <Icon name="camera" className="w-4 h-4" />
+                                  {lang === 'hi' ? 'सैंपल प्रश्न स्कैन करें' : 'Scan Sample Question'}
+                                </button>
+                              </div>
+                            )}
+                            {scanStage === 1 && (
+                              <div className="text-center py-6">
+                                <div className="absolute left-4 right-4 h-0.5 bg-sky-400 shadow-[0_0_16px_#38bdf8] animate-scanline" />
+                                <Icon name="scan" className="w-10 h-10 text-sky-400 mx-auto mb-2 animate-pulse" />
+                                <p className="text-xs font-semibold text-sky-300">{lang === 'hi' ? 'AI प्रश्न स्कैन कर रहा है...' : 'AI scanning & extracting text...'}</p>
+                              </div>
+                            )}
+                            {scanStage === 2 && (
+                              <div className="space-y-2 text-xs">
+                                <div className="flex items-center justify-between">
+                                  <span className="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+                                    <Icon name="check" className="w-4 h-4" /> {lang === 'hi' ? 'स्टेप-बाय-स्टेप हल' : 'Step-by-Step Solution'}
+                                  </span>
+                                  <button type="button" onClick={() => setScanStage(0)} className="text-sky-400 text-[11px] font-semibold">
+                                    {lang === 'hi' ? 'फिर स्कैन करें' : 'Scan Again'}
+                                  </button>
+                                </div>
+                                <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 font-mono space-y-1 text-slate-200">
+                                  <p>Step 1: 2x + 6 = 18</p>
+                                  <p>Step 2: 2x = 18 - 6 = 12</p>
+                                  <p className="text-sky-300 font-bold">Answer: x = 6</p>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {feature.demoType === 'voice-learning' && (
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap gap-2">
+                            {voiceTopics.map((t, idx) => (
+                              <button
+                                key={t.name}
+                                type="button"
+                                onClick={() => {
+                                  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                                  setIsPlaying(false);
+                                  setVoiceTopic(idx);
+                                }}
+                                className={`text-xs px-3 py-1.5 rounded-full border ${voiceTopic === idx ? 'bg-indigo-500/25 border-indigo-400 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'}`}
+                              >
+                                {t.name}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="rounded-2xl bg-gradient-to-br from-blue-600/90 via-indigo-600/90 to-violet-700/90 p-4 text-center">
+                            <div className="w-10 h-10 rounded-full bg-white/15 mx-auto flex items-center justify-center mb-2">
+                              <Icon name="volume" className="w-5 h-5 text-white" />
+                            </div>
+                            <h5 className="text-sm font-bold text-white">{voiceTopics[voiceTopic].name}</h5>
+                            <p className="text-xs text-blue-100 mt-1.5 leading-relaxed">{voiceTopics[voiceTopic][lang]}</p>
+                            <div className="flex items-end justify-center gap-1 h-7 my-3">
+                              {[35, 70, 50, 95, 60, 100, 45, 80, 55, 75].map((h, i) => (
+                                <span key={i} style={{ height: isPlaying ? `${h}%` : '22%' }} className={`w-1.5 rounded-full bg-white transition-all duration-300 ${isPlaying ? 'animate-pulse' : 'opacity-50'}`} />
+                              ))}
+                            </div>
+                            <button type="button" onClick={toggleVoicePreview} className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white text-blue-700 font-bold text-xs shadow">
+                              <Icon name={isPlaying ? 'pause' : 'play'} className="w-4 h-4" />
+                              {isPlaying ? (lang === 'hi' ? 'रोकें' : 'Pause') : (lang === 'hi' ? 'ऑडियो व्याख्या सुनें' : 'Play Voice Preview')}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {feature.demoType === 'smart-translation' && (
+                        <div className="space-y-3">
+                          <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
+                            <p className="text-[10px] uppercase font-bold text-slate-400 mb-1">{lang === 'hi' ? 'मूल अध्ययन सामग्री (English)' : 'Source Study Text (English)'}</p>
+                            <p className="text-xs text-slate-200">{translations.en.text}</p>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {Object.keys(translations).map((code) => (
+                              <button
+                                key={code}
+                                type="button"
+                                onClick={() => setTargetLang(code)}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${targetLang === code ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-900 text-slate-300 border-slate-700'}`}
+                              >
+                                {translations[code].label}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="rounded-xl bg-sky-500/10 border border-sky-400/35 p-3.5">
+                            <p className="text-[10px] uppercase font-bold text-sky-300 mb-1">{translations[targetLang].label} — 129+ Languages in App</p>
+                            <p className="text-xs sm:text-sm text-white leading-relaxed">{translations[targetLang].text}</p>
+                          </div>
+                        </div>
+                      )}
+
+                      {feature.demoType === 'smart-quiz' && (
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-semibold">
+                              <Icon name="flame" className="w-3.5 h-3.5" /> {streak} Day Streak
+                            </span>
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-semibold">
+                              <Icon name="trophy" className="w-3.5 h-3.5" /> {xp} XP
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+                            <p className="text-sm font-bold text-white mb-3">
+                              {lang === 'hi' ? 'कोशिका का "पावरहाउस" किसे कहा जाता है?' : 'Which organelle is known as the "Powerhouse of the Cell"?'}
+                            </p>
+                            <div className="grid sm:grid-cols-2 gap-2">
+                              {quizOptions.map((opt, idx) => {
+                                let st = 'bg-slate-950 border-slate-800 text-slate-200 hover:border-sky-400/60';
+                                if (quizPick !== null) {
+                                  if (opt.correct) st = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                                  else if (quizPick === idx) st = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                                  else st = 'bg-slate-950/50 border-slate-800/60 text-slate-500';
+                                }
+                                return (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => {
+                                      if (quizPick !== null) return;
+                                      setQuizPick(idx);
+                                      if (opt.correct) { setXp((x) => x + 25); setStreak((s) => s + 1); }
+                                    }}
+                                    className={`text-left px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${st}`}
+                                  >
+                                    {opt[lang]}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                            {quizPick !== null && (
+                              <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
+                                <span className="text-emerald-300">
+                                  {quizOptions[quizPick].correct
+                                    ? (lang === 'hi' ? 'शाबाश! सही उत्तर (+25 XP)।' : 'Correct! +25 XP earned.')
+                                    : (lang === 'hi' ? 'सही उत्तर: माइटोकॉन्ड्रिया।' : 'Correct answer: Mitochondria.')}
+                                </span>
+                                <button type="button" onClick={() => setQuizPick(null)} className="text-sky-400 font-bold">
+                                  {lang === 'hi' ? 'फिर खेलें' : 'Retry'}
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {feature.demoType === 'knowledge-lab' && (
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap gap-2">
+                            {labSubjects.map((sub, idx) => (
+                              <button
+                                key={sub.id}
+                                type="button"
+                                onClick={() => setLabTab(idx)}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border ${labTab === idx ? 'bg-sky-500/20 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-800 text-slate-400'}`}
+                              >
+                                {sub.label[lang]}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
+                            <h5 className="text-sm font-bold text-white">{labSubjects[labTab].topic[lang]}</h5>
+                            <p className="text-xs text-slate-300 leading-relaxed">{labSubjects[labTab].summary[lang]}</p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const id = labSubjects[labTab].id;
+                                setSavedNotes((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+                              }}
+                              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold ${savedNotes.includes(labSubjects[labTab].id) ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-blue-600 text-white'}`}
+                            >
+                              {savedNotes.includes(labSubjects[labTab].id)
+                                ? (lang === 'hi' ? 'स्टडी नोट में सहेजा गया ✓' : 'Saved to Study Notes ✓')
+                                : (lang === 'hi' ? 'स्टडी नोट में सेव करें' : 'Save to Study Notes')}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800">
+                  <p className="text-xs sm:text-sm text-slate-400">
+                    {lang === 'hi' ? 'पूरा अनुभव पाने के लिए आधिकारिक Android ऐप डाउनलोड करें।' : 'Download the official Android app to explore the complete tool.'}
+                  </p>
+                  <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <button type="button" onClick={onClose} className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">
+                      {lang === 'hi' ? 'बंद करें' : 'Close'}
+                    </button>
+                    <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 font-bold text-sm">
+                      {lang === 'hi' ? 'ऐप डाउनलोड करें' : 'Download App'}
+                      <Icon name="external" className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      /* ---------------- Form-Based Admin Control Room ---------------- */
+      const AdminControlRoom = ({ config, onSave, onExit }) => {
+        const [draft, setDraft] = useState(config);
+        const [tab, setTab] = useState('app');
+        const [toast, setToast] = useState(null);
+
+        const notify = (msg) => {
+          setToast(msg);
+          setTimeout(() => setToast(null), 2800);
+        };
+
+        const saveNow = () => {
+          onSave(draft);
+          notify('Saved & Published Live!');
+        };
+
+        const uploadImg = (e, cb) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => { cb(String(reader.result)); notify('Image loaded — click Save Changes!'); };
+          reader.readAsDataURL(file);
+        };
+
+        const exportJson = () => {
+          const blob = new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'niraj-smartstudy-ai-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        const importJson = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (parsed.appInfo && parsed.features) {
+                setDraft(parsed);
+                onSave(parsed);
+                notify('Backup Restored!');
+              }
+            } catch {
+              notify('Invalid JSON backup file');
+            }
+          };
+          reader.readAsText(file);
+        };
+
+        const tabs = [
+          ['app', 'App Info'],
+          ['features', 'Features'],
+          ['media', 'Screenshots & Video'],
+          ['announcements', 'Announcements'],
+          ['developer', 'Developer & Contact'],
+          ['legal', 'Legal Pages'],
+        ];
+
+        return (
+          <div className="min-h-screen bg-[#050811] text-slate-100">
+            <header className="sticky top-0 z-30 bg-[#070D1D]/95 backdrop-blur-md border-b border-sky-400/20">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <button type="button" onClick={onExit} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+                    <Icon name="arrowLeft" className="w-4 h-4" /> View Live Site
+                  </button>
+                  <div>
+                    <h1 className="text-base sm:text-lg font-extrabold text-white">Admin Control Room</h1>
+                    <p className="text-xs text-slate-400">Easy Form-Based Manager (No Raw JSON Needed)</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" onClick={exportJson} className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold">
+                    <Icon name="download" className="w-3.5 h-3.5" /> Backup
+                  </button>
+                  <label className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold cursor-pointer">
+                    <Icon name="upload" className="w-3.5 h-3.5" /> Restore
+                    <input type="file" accept="application/json" onChange={importJson} className="hidden" />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (confirm('Reset all site data to default?')) {
+                        setDraft(DEFAULT_CONFIG);
+                        onSave(DEFAULT_CONFIG);
+                        notify('Reset to Defaults');
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 border border-rose-500/30 text-xs font-semibold text-rose-300"
+                  >
+                    <Icon name="rotate" className="w-3.5 h-3.5" /> Reset
+                  </button>
+                  <button type="button" onClick={saveNow} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 text-xs sm:text-sm font-extrabold">
+                    <Icon name="save" className="w-4 h-4" /> Save Changes
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            {toast && (
+              <div className="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-sm shadow-2xl">
+                {toast}
+              </div>
+            )}
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid lg:grid-cols-12 gap-6">
+              <aside className="lg:col-span-3">
+                <div className="glass-card rounded-2xl p-2 flex lg:flex-col gap-1 overflow-x-auto">
+                  {tabs.map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setTab(id)}
+                      className={`text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap ${tab === id ? 'bg-sky-500/20 border border-sky-400/40 text-sky-200' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </aside>
+
+              <main className="lg:col-span-9 space-y-5">
+                {tab === 'app' && (
+                  <div className="glass-card rounded-3xl p-6 space-y-4">
+                    <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-3">App Info & Hero Settings</h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">App Name</label>
+                        <input className="admin-input" value={draft.appInfo.appName} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, appName: e.target.value } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Download URL</label>
+                        <input className="admin-input" value={draft.appInfo.downloadUrl} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, downloadUrl: e.target.value } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Tagline (Hindi)</label>
+                        <input className="admin-input" value={draft.appInfo.tagline.hi} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, tagline: { ...draft.appInfo.tagline, hi: e.target.value } } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Tagline (English)</label>
+                        <input className="admin-input" value={draft.appInfo.tagline.en} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, tagline: { ...draft.appInfo.tagline, en: e.target.value } } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">App Logo URL / Upload</label>
+                        <div className="flex gap-2">
+                          <input className="admin-input flex-1" placeholder="URL or upload" value={draft.appInfo.logoUrl} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, logoUrl: e.target.value } })} />
+                          <label className="px-3 py-2 rounded-xl bg-slate-800 text-xs font-semibold cursor-pointer shrink-0 flex items-center">Upload<input type="file" accept="image/*" className="hidden" onChange={(e) => uploadImg(e, (url) => setDraft((p) => ({ ...p, appInfo: { ...p.appInfo, logoUrl: url } })))} /></label>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Hero Screenshot URL / Upload</label>
+                        <div className="flex gap-2">
+                          <input className="admin-input flex-1" placeholder="Leave empty for built-in mockup" value={draft.appInfo.heroScreenshotUrl} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, heroScreenshotUrl: e.target.value } })} />
+                          <label className="px-3 py-2 rounded-xl bg-slate-800 text-xs font-semibold cursor-pointer shrink-0 flex items-center">Upload<input type="file" accept="image/*" className="hidden" onChange={(e) => uploadImg(e, (url) => setDraft((p) => ({ ...p, appInfo: { ...p.appInfo, heroScreenshotUrl: url } })))} /></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {tab === 'features' && (
+                  <div className="space-y-4">
+                    {draft.features.map((feat) => (
+                      <div key={feat.id} className="glass-card rounded-3xl p-5 space-y-3">
+                        <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                          <h3 className="font-bold text-white">{feat.title.en}</h3>
+                          <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                            <input type="checkbox" checked={feat.available} onChange={(e) => setDraft((p) => ({ ...p, features: p.features.map((f) => f.id === feat.id ? { ...f, available: e.target.checked } : f) }))} className="accent-sky-400" />
+                            {feat.available ? 'Visible' : 'Hidden'}
+                          </label>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-3">
+                          <input className="admin-input" value={feat.title.hi} onChange={(e) => setDraft((p) => ({ ...p, features: p.features.map((f) => f.id === feat.id ? { ...f, title: { ...f.title, hi: e.target.value } } : f) }))} />
+                          <input className="admin-input" value={feat.title.en} onChange={(e) => setDraft((p) => ({ ...p, features: p.features.map((f) => f.id === feat.id ? { ...f, title: { ...f.title, en: e.target.value } } : f) }))} />
+                          <textarea rows="2" className="admin-input" value={feat.summary.hi} onChange={(e) => setDraft((p) => ({ ...p, features: p.features.map((f) => f.id === feat.id ? { ...f, summary: { ...f.summary, hi: e.target.value } } : f) }))} />
+                          <textarea rows="2" className="admin-input" value={feat.summary.en} onChange={(e) => setDraft((p) => ({ ...p, features: p.features.map((f) => f.id === feat.id ? { ...f, summary: { ...f.summary, en: e.target.value } } : f) }))} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {tab === 'media' && (
+                  <div className="space-y-6">
+                    <div className="glass-card rounded-3xl p-6 space-y-4">
+                      <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-3">Demo Video (.mp4)</h2>
+                      <input className="admin-input" placeholder="https://example.com/demo.mp4" value={draft.appInfo.demoVideoUrl} onChange={(e) => setDraft({ ...draft, appInfo: { ...draft.appInfo, demoVideoUrl: e.target.value } })} />
+                      {draft.appInfo.demoVideoUrl && (
+                        <video key={draft.appInfo.demoVideoUrl} src={draft.appInfo.demoVideoUrl} controls playsInline preload="metadata" className="w-full max-h-64 rounded-2xl bg-black border border-sky-400/30" />
+                      )}
+                    </div>
+
+                    <div className="glass-card rounded-3xl p-6 space-y-4">
+                      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h2 className="text-lg font-bold text-white">App Screenshots</h2>
+                        <button
+                          type="button"
+                          onClick={() => setDraft((p) => ({ ...p, screenshots: [...p.screenshots, { id: `sc-${Date.now()}`, title: { hi: 'नई स्क्रीन', en: 'New Screen' }, caption: { hi: 'विवरण', en: 'Caption' }, imageUrl: '', builtinScreen: 'home' }] }))}
+                          className="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs"
+                        >
+                          + Add Screenshot
+                        </button>
+                      </div>
+                      {draft.screenshots.map((sc) => (
+                        <div key={sc.id} className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
+                          <div className="flex justify-between items-center">
+                            <span className="text-xs font-bold text-sky-400">{sc.title.en}</span>
+                            <button type="button" onClick={() => setDraft((p) => ({ ...p, screenshots: p.screenshots.filter((x) => x.id !== sc.id) }))} className="text-xs text-rose-400">Remove</button>
+                          </div>
+                          <div className="grid sm:grid-cols-2 gap-2">
+                            <input className="admin-input" value={sc.title.hi} onChange={(e) => setDraft((p) => ({ ...p, screenshots: p.screenshots.map((x) => x.id === sc.id ? { ...x, title: { ...x.title, hi: e.target.value } } : x) }))} />
+                            <input className="admin-input" value={sc.title.en} onChange={(e) => setDraft((p) => ({ ...p, screenshots: p.screenshots.map((x) => x.id === sc.id ? { ...x, title: { ...x.title, en: e.target.value } } : x) }))} />
+                          </div>
+                          <div className="flex gap-2">
+                            <input className="admin-input flex-1" placeholder="Image URL or upload" value={sc.imageUrl} onChange={(e) => setDraft((p) => ({ ...p, screenshots: p.screenshots.map((x) => x.id === sc.id ? { ...x, imageUrl: e.target.value } : x) }))} />
+                            <label className="px-3 py-2 rounded-xl bg-slate-800 text-xs font-semibold cursor-pointer flex items-center shrink-0">Upload<input type="file" accept="image/*" className="hidden" onChange={(e) => uploadImg(e, (url) => setDraft((p) => ({ ...p, screenshots: p.screenshots.map((x) => x.id === sc.id ? { ...x, imageUrl: url } : x) })))} /></label>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {tab === 'announcements' && (
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <h2 className="text-lg font-bold text-white">Announcements & Updates</h2>
+                      <button
+                        type="button"
+                        onClick={() => setDraft((p) => ({ ...p, announcements: [{ id: `ann-${Date.now()}`, type: 'announcement', version: 'New', date: new Date().toISOString().slice(0, 10), published: true, title: { hi: 'नई घोषणा', en: 'New Announcement' }, summary: { hi: 'संक्षिप्त विवरण', en: 'Short summary' }, content: { hi: 'पूरा संदेश...', en: 'Full message...' } }, ...p.announcements] }))}
+                        className="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs"
+                      >
+                        + Add Announcement
+                      </button>
+                    </div>
+                    {draft.announcements.map((a) => (
+                      <div key={a.id} className="glass-card rounded-3xl p-5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                          <div className="flex gap-2">
+                            <input className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs w-32" value={a.version} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, version: e.target.value } : x) }))} />
+                            <input type="date" className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs" value={a.date} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, date: e.target.value } : x) }))} />
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <label className="text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                              <input type="checkbox" checked={a.published} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, published: e.target.checked } : x) }))} className="accent-emerald-400" />
+                              {a.published ? 'Published' : 'Draft'}
+                            </label>
+                            <button type="button" onClick={() => setDraft((p) => ({ ...p, announcements: p.announcements.filter((x) => x.id !== a.id) }))} className="text-xs text-rose-400">Delete</button>
+                          </div>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-3">
+                          <input className="admin-input" value={a.title.hi} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, title: { ...x.title, hi: e.target.value } } : x) }))} />
+                          <input className="admin-input" value={a.title.en} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, title: { ...x.title, en: e.target.value } } : x) }))} />
+                          <textarea rows="3" className="admin-input" value={a.content.hi} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, content: { ...x.content, hi: e.target.value } } : x) }))} />
+                          <textarea rows="3" className="admin-input" value={a.content.en} onChange={(e) => setDraft((p) => ({ ...p, announcements: p.announcements.map((x) => x.id === a.id ? { ...x, content: { ...x.content, en: e.target.value } } : x) }))} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {tab === 'developer' && (
+                  <div className="glass-card rounded-3xl p-6 space-y-4">
+                    <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-3">Developer Profile & Contact</h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Developer Name</label>
+                        <input className="admin-input" value={draft.developer.name} onChange={(e) => setDraft({ ...draft, developer: { ...draft.developer, name: e.target.value } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Photo URL / Upload</label>
+                        <div className="flex gap-2">
+                          <input className="admin-input flex-1" value={draft.developer.photoUrl} onChange={(e) => setDraft({ ...draft, developer: { ...draft.developer, photoUrl: e.target.value } })} />
+                          <label className="px-3 py-2 rounded-xl bg-slate-800 text-xs font-semibold cursor-pointer flex items-center shrink-0">Upload<input type="file" accept="image/*" className="hidden" onChange={(e) => uploadImg(e, (url) => setDraft((p) => ({ ...p, developer: { ...p.developer, photoUrl: url } })))} /></label>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Official Email</label>
+                        <input className="admin-input" value={draft.developer.email} onChange={(e) => setDraft({ ...draft, developer: { ...draft.developer, email: e.target.value } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">WhatsApp Channel URL</label>
+                        <input className="admin-input" value={draft.developer.whatsappChannelUrl} onChange={(e) => setDraft({ ...draft, developer: { ...draft.developer, whatsappChannelUrl: e.target.value } })} />
+                      </div>
+                      <textarea rows="3" className="admin-input" value={draft.developer.bio.hi} onChange={(e) => setDraft({ ...draft, developer: { ...draft.developer, bio: { ...draft.developer.bio, hi: e.target.value } } })} />
+                      <textarea rows="3" className="admin-input" value={draft.developer.bio.en} onChange={(e) => setDraft({ ...draft, developer: { ...draft.developer, bio: { ...draft.developer.bio, en: e.target.value } } })} />
+                    </div>
+                  </div>
+                )}
+
+                {tab === 'legal' && (
+                  <div className="glass-card rounded-3xl p-6 space-y-4">
+                    <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-3">Privacy Policy & Terms</h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Privacy Policy (HI)</label>
+                        <textarea rows="6" className="admin-input" value={draft.legal.privacyPolicy.hi} onChange={(e) => setDraft({ ...draft, legal: { ...draft.legal, privacyPolicy: { ...draft.legal.privacyPolicy, hi: e.target.value } } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Privacy Policy (EN)</label>
+                        <textarea rows="6" className="admin-input" value={draft.legal.privacyPolicy.en} onChange={(e) => setDraft({ ...draft, legal: { ...draft.legal, privacyPolicy: { ...draft.legal.privacyPolicy, en: e.target.value } } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Terms & Conditions (HI)</label>
+                        <textarea rows="6" className="admin-input" value={draft.legal.termsAndConditions.hi} onChange={(e) => setDraft({ ...draft, legal: { ...draft.legal, termsAndConditions: { ...draft.legal.termsAndConditions, hi: e.target.value } } })} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">Terms & Conditions (EN)</label>
+                        <textarea rows="6" className="admin-input" value={draft.legal.termsAndConditions.en} onChange={(e) => setDraft({ ...draft, legal: { ...draft.legal, termsAndConditions: { ...draft.legal.termsAndConditions, en: e.target.value } } })} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </main>
+            </div>
+          </div>
+        );
+      };
+
+      /* ---------------- Main App ---------------- */
+      function App() {
+        const [config, setConfig] = useState(loadConfig);
+        const [lang, setLang] = useState('hi');
+        const [view, setView] = useState(() => (window.location.hash === '#/admin' ? 'admin' : 'home'));
+        const [menuOpen, setMenuOpen] = useState(false);
+        const [backTop, setBackTop] = useState(false);
+
+        const [activeFeature, setActiveFeature] = useState(null);
+        const [activeAnnouncement, setActiveAnnouncement] = useState(null);
+        const [lightboxIdx, setLightboxIdx] = useState(null);
+        const [legalModal, setLegalModal] = useState(null);
+        const [videoErr, setVideoErr] = useState(false);
+
+        useEffect(() => {
+          const onScroll = () => setBackTop(window.scrollY > 400);
+          window.addEventListener('scroll', onScroll, { passive: true });
+          return () => window.removeEventListener('scroll', onScroll);
+        }, []);
+
+        useEffect(() => { setVideoErr(false); }, [config.appInfo.demoVideoUrl]);
+
+        const saveConfig = (next) => {
+          setConfig(next);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+        };
+
+        const goSection = (id) => {
+          setMenuOpen(false);
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        if (view === 'admin') {
+          return <AdminControlRoom config={config} onSave={saveConfig} onExit={() => { window.location.hash = ''; setView('home'); }} />;
+        }
+
+        const visibleFeatures = config.features.filter((f) => f.available);
+        const publishedAnnouncements = config.announcements.filter((a) => a.published);
+
+        return (
+          <div className="min-h-screen bg-[#050811] text-slate-100 relative overflow-x-hidden">
+            {/* Sticky Navbar */}
+            <header className="sticky top-0 z-40 bg-[#050811]/85 backdrop-blur-xl border-b border-sky-400/15">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <button type="button" onClick={() => goSection('home')} className="flex items-center gap-2.5 text-left">
+                  <AppLogo logoUrl={config.appInfo.logoUrl} size="md" />
+                  <div>
+                    <span className="block text-sm sm:text-base font-extrabold text-white">{config.appInfo.appName}</span>
+                    <span className="hidden sm:block text-[11px] text-sky-400">{config.appInfo.tagline[lang]}</span>
+                  </div>
+                </button>
+
+                <nav className="hidden lg:flex items-center gap-1">
+                  {[
+                    ['home', 'होम', 'Home'],
+                    ['features', 'फीचर्स', 'Features'],
+                    ['about', 'परिचय', 'About'],
+                    ['preview', 'डेमो', 'Preview'],
+                    ['announcements', 'अपडेट्स', 'Updates'],
+                    ['developer', 'डेवलपर', 'Developer'],
+                  ].map(([id, hi, en]) => (
+                    <button key={id} type="button" onClick={() => goSection(id)} className="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70">
+                      {lang === 'hi' ? hi : en}
+                    </button>
+                  ))}
+                </nav>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-sky-400/30 text-xs font-bold text-sky-200"
+                  >
+                    <Icon name="globe" className="w-3.5 h-3.5 text-sky-400" />
+                    <span className={lang === 'en' ? 'text-white' : 'text-slate-400'}>EN</span> / <span className={lang === 'hi' ? 'text-white' : 'text-slate-400'}>हिंदी</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { window.location.hash = '#/admin'; setView('admin'); }}
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200"
+                  >
+                    <Icon name="settings" className="w-3.5 h-3.5 text-sky-400" /> Admin
+                  </button>
+                  <a
+                    href={config.appInfo.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 font-extrabold text-xs sm:text-sm"
+                  >
+                    <Icon name="download" className="w-4 h-4" />
+                    {lang === 'hi' ? 'डाउनलोड ऐप' : 'Download App'}
+                  </a>
+                  <button type="button" onClick={() => setMenuOpen((v) => !v)} className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800">
+                    <Icon name={menuOpen ? 'x' : 'menu'} className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {menuOpen && (
+                <div className="lg:hidden bg-[#070D1D] border-t border-slate-800 px-4 py-4 space-y-2">
+                  {[
+                    ['home', 'होम', 'Home'],
+                    ['features', 'फीचर्स', 'Features'],
+                    ['about', 'परिचय', 'About'],
+                    ['preview', 'डेमो व स्क्रीन', 'Preview'],
+                    ['announcements', 'अपडेट्स', 'Updates'],
+                    ['developer', 'डेवलपर', 'Developer'],
+                  ].map(([id, hi, en]) => (
+                    <button key={id} type="button" onClick={() => goSection(id)} className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800">
+                      {lang === 'hi' ? hi : en}
+                    </button>
+                  ))}
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                    <button type="button" onClick={() => { setMenuOpen(false); setView('admin'); }} className="py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">Admin Panel</button>
+                    <a href={config.appInfo.downloadUrl} target="_blank" rel="noopener noreferrer" className="py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 text-xs font-extrabold text-center">Download App</a>
+                  </div>
+                </div>
+              )}
+            </header>
+
+            <main>
+              {/* Hero */}
+              <section id="home" className="bg-grid-pattern pt-12 pb-20 sm:pt-20 sm:pb-28">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+                  <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold">
+                      <Icon name="sparkles" className="w-4 h-4 text-sky-400" />
+                      {config.appInfo.tagline[lang]}
+                    </div>
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15]">
+                      <span className="gradient-text">{config.appInfo.heroHeadline[lang]}</span>
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                      {config.appInfo.heroSubtext[lang]}
+                    </p>
+                    <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                      <a href={config.appInfo.downloadUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-blue-600/30">
+                        <Icon name="download" className="w-5 h-5" />
+                        {lang === 'hi' ? 'डाउनलोड ऐप (Indus Appstore)' : 'Download App'}
+                        <Icon name="external" className="w-4 h-4" />
+                      </a>
+                      <button type="button" onClick={() => goSection('features')} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl glass-card hover:border-sky-400/50 text-white font-bold text-sm sm:text-base">
+                        {lang === 'hi' ? 'फीचर्स एक्सप्लोर करें' : 'Explore Features'}
+                        <Icon name="arrowRight" className="w-4 h-4 text-sky-400" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 flex justify-center">
+                    <div className="relative animate-float">
+                      <div className="absolute -inset-6 rounded-[3.5rem] bg-gradient-to-tr from-sky-500/25 via-blue-600/20 to-indigo-500/25 blur-2xl" />
+                      <div className="relative w-[275px] sm:w-[305px] aspect-[9/19] rounded-[2.9rem] p-2.5 bg-gradient-to-b from-slate-600 via-slate-900 to-slate-800 border border-sky-400/40 shadow-2xl">
+                        <div className="w-full h-full rounded-[2.25rem] overflow-hidden bg-[#090D16]">
+                          {config.appInfo.heroScreenshotUrl ? (
+                            <img src={config.appInfo.heroScreenshotUrl} alt="App Screen" className="w-full h-full object-cover" />
+                          ) : (
+                            <BuiltinPhoneScreen screen="home" />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Features */}
+              <section id="features" className="py-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                  <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-400/25">
+                      {lang === 'hi' ? 'इंटरैक्टिव AI टूल्स' : 'Interactive AI Learning Tools'}
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+                      {lang === 'hi' ? 'जानिए NIRAJ SmartStudy AI कैसे काम करता है' : 'Explore Every Tool Inside the App'}
+                    </h2>
+                    <p className="text-sm text-slate-400">
+                      {lang === 'hi' ? 'किसी भी कार्ड या तीर (↗) पर क्लिक करें और लाइव इंटरैक्टिव डेमो देखें।' : 'Click any card or arrow (↗) to open step-by-step details & interactive preview.'}
+                    </p>
+                  </div>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {visibleFeatures.map((feat) => (
+                      <button
+                        key={feat.id}
+                        type="button"
+                        onClick={() => setActiveFeature(feat)}
+                        className="group text-left glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between h-full"
+                      >
+                        <div>
+                          <div className="flex items-start justify-between mb-5">
+                            <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
+                              <Icon name={feat.icon} className="w-6 h-6 text-sky-300" />
+                            </div>
+                            <span className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 group-hover:bg-sky-500 group-hover:text-slate-950 text-sky-400 flex items-center justify-center transition">
+                              <Icon name="arrowUpRight" className="w-4 h-4" />
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-semibold text-sky-400 block mb-1">{feat.badge[lang]}</span>
+                          <h3 className="text-lg font-bold text-white mb-2">{feat.title[lang]}</h3>
+                          <p className="text-sm text-slate-400 leading-relaxed">{feat.summary[lang]}</p>
+                        </div>
+                        <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-sky-400">
+                          <span>{lang === 'hi' ? 'कैसे काम करता है व लाइव डेमो' : 'How it works & preview'}</span>
+                          <Icon name="arrowRight" className="w-4 h-4" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* About & 3-Step Workflow */}
+              <section id="about" className="py-20 bg-[#0A1128]/45 border-y border-sky-400/10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-6 space-y-4">
+                    <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-400/25">
+                      {lang === 'hi' ? 'ऐप के बारे में' : 'About Platform'}
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white">About NIRAJ SmartStudy AI</h2>
+                    <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+                      {lang === 'hi'
+                        ? 'NIRAJ SmartStudy AI भारतीय विद्यार्थियों के लिए बनाया गया एक आधुनिक AI स्टडी कंपैनियन है, जो स्कूल से कॉलेज तक हर छात्र को हिंदी व अंग्रेजी में सवाल समझने, फोटो स्कैन से हल निकालने, वॉइस द्वारा सीखने और अभ्यास करने में सहायता करता है।'
+                        : 'NIRAJ SmartStudy AI is an AI-powered educational companion crafted for students from school to college, bringing doubt-solving, Smart Scan, Voice Explain Mode, 129+ languages translation, quizzes, and organized notes into one Android app.'}
+                    </p>
+                  </div>
+                  <div className="lg:col-span-6 grid sm:grid-cols-3 gap-4">
+                    {[
+                      ['01', { hi: 'ऐप डाउनलोड करें', en: 'Download the App' }, { hi: 'Indus Appstore से आधिकारिक ऐप इंस्टॉल करें।', en: 'Install from Indus Appstore.' }, true],
+                      ['02', { hi: 'AI टूल्स एक्सप्लोर करें', en: 'Explore AI Tools' }, { hi: 'कक्षा चुनें और सभी स्मार्ट टूल्स इस्तेमाल करें।', en: 'Pick your level & launch AI tools.' }, false],
+                      ['03', { hi: 'सीखें, अभ्यास करें और बढ़ें', en: 'Learn, Practice & Grow' }, { hi: 'क्विज़ हल करें, नोट्स सेव करें और आगे बढ़ें।', en: 'Practice quizzes, save notes & grow.' }, false],
+                    ].map(([num, title, desc, dl]) => (
+                      <div key={num} className="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                          <span className="text-3xl font-extrabold gradient-text">{num}</span>
+                          <h3 className="text-base font-bold text-white mt-2">{title[lang]}</h3>
+                          <p className="text-xs text-slate-400 mt-1.5">{desc[lang]}</p>
+                        </div>
+                        {dl && (
+                          <a href={config.appInfo.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-sky-400">
+                            Indus Appstore <Icon name="external" className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Screenshots & Working Video Player */}
+              <section id="preview" className="py-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+                  <div>
+                    <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                      <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+                        {lang === 'hi' ? 'ऐप स्क्रीनशॉट गैलरी' : 'App Screenshot Gallery'}
+                      </h2>
+                      <p className="text-sm text-slate-400">
+                        {lang === 'hi' ? 'फुल-स्क्रीन देखने के लिए किसी भी स्क्रीन पर क्लिक करें।' : 'Click any smartphone frame to view full-screen.'}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                      {config.screenshots.map((sc, idx) => (
+                        <button key={sc.id} type="button" onClick={() => setLightboxIdx(idx)} className="glass-card glass-card-hover rounded-3xl p-4 flex flex-col items-center text-center">
+                          <div className="w-[205px] aspect-[9/19] rounded-[2.2rem] p-2 bg-gradient-to-b from-slate-700 via-slate-900 to-slate-800 border border-sky-400/25 mb-4 overflow-hidden">
+                            <div className="w-full h-full rounded-[1.7rem] overflow-hidden bg-[#090D16]">
+                              {sc.imageUrl ? <img src={sc.imageUrl} alt={sc.title[lang]} className="w-full h-full object-cover" /> : <BuiltinPhoneScreen screen={sc.builtinScreen || 'home'} />}
+                            </div>
+                          </div>
+                          <h3 className="text-sm font-bold text-white">{sc.title[lang]}</h3>
+                          <p className="text-xs text-slate-400 mt-1">{sc.caption[lang]}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* HTML5 Video Player */}
+                  <div id="demo-video" className="glass-card rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-5 space-y-4">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                        <Icon name="film" className="w-3.5 h-3.5" /> {lang === 'hi' ? 'ऐप डेमो वीडियो' : 'App Demo Video'}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                        {lang === 'hi' ? 'ऐप को लाइव चलते हुए देखें' : 'Watch NIRAJ SmartStudy AI in Action'}
+                      </h3>
+                      <p className="text-sm text-slate-300">{config.appInfo.demoVideoCaption[lang]}</p>
+                      <button type="button" onClick={() => setView('admin')} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-sky-300">
+                        <Icon name="settings" className="w-3.5 h-3.5" /> {lang === 'hi' ? 'वीडियो URL सेट करें' : 'Set .mp4 URL in Admin'}
+                      </button>
+                    </div>
+                    <div className="lg:col-span-7">
+                      <div className="rounded-2xl overflow-hidden bg-[#050811] border border-sky-400/25 aspect-video flex items-center justify-center">
+                        {config.appInfo.demoVideoUrl && !videoErr ? (
+                          <video key={config.appInfo.demoVideoUrl} src={config.appInfo.demoVideoUrl} controls playsInline preload="metadata" onError={() => setVideoErr(true)} className="w-full h-full object-contain bg-black" />
+                        ) : (
+                          <div className="p-6 text-center space-y-2 max-w-md">
+                            <Icon name="film" className="w-10 h-10 text-sky-400 mx-auto" />
+                            <h4 className="font-bold text-white">{lang === 'hi' ? 'डेमो वीडियो (.mp4) जोड़ने के लिए तैयार' : 'Ready for Direct .mp4 Video URL'}</h4>
+                            <p className="text-xs text-slate-400">
+                              {lang === 'hi' ? 'Admin Control Room → Screenshots & Video टैब में .mp4 लिंक डालें।' : 'Add a direct .mp4 URL inside Admin Control Room → Screenshots & Video.'}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Announcements */}
+              <section id="announcements" className="py-20 bg-[#0A1128]/40 border-y border-sky-400/10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                  <div className="mb-12 space-y-2">
+                    <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-400/25">
+                      {lang === 'hi' ? 'आधिकारिक सूचनाएँ' : 'Official Updates'}
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+                      {lang === 'hi' ? 'घोषणाएँ और ऐप अपडेट्स' : 'Announcements & App Updates'}
+                    </h2>
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-6">
+                    {publishedAnnouncements.map((item) => (
+                      <button key={item.id} type="button" onClick={() => setActiveAnnouncement(item)} className="group text-left glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between h-full">
+                        <div>
+                          <div className="flex items-center justify-between mb-4">
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">{item.version}</span>
+                            <span className="text-xs text-slate-400 inline-flex items-center gap-1"><Icon name="calendar" className="w-3.5 h-3.5" />{item.date}</span>
+                          </div>
+                          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-sky-300">{item.title[lang]}</h3>
+                          <p className="text-sm text-slate-400">{item.summary[lang]}</p>
+                        </div>
+                        <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-sky-400">
+                          <span>{lang === 'hi' ? 'पूरी जानकारी पढ़ें' : 'Read Full Notice'}</span>
+                          <Icon name="arrowRight" className="w-4 h-4" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Developer */}
+              <section id="developer" className="py-20">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6">
+                  <h2 className="text-center text-3xl sm:text-4xl font-extrabold text-white mb-10">
+                    {lang === 'hi' ? `निर्माता: ${config.developer.name}` : `Created by ${config.developer.name}`}
+                  </h2>
+                  <div className="glass-card rounded-3xl p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+                    <div className="md:col-span-4 flex justify-center">
+                      <div className="relative">
+                        {config.developer.photoUrl ? (
+                          <img src={config.developer.photoUrl} alt={config.developer.name} className="w-40 h-40 rounded-full object-cover ring-2 ring-amber-400/70" />
+                        ) : (
+                          <div className="w-40 h-40 rounded-full bg-gradient-to-br from-[#0F1B3D] to-[#050811] ring-2 ring-amber-400/60 flex flex-col items-center justify-center">
+                            <span className="text-4xl font-extrabold gradient-text">NK</span>
+                            <span className="text-[11px] text-slate-400 mt-1">{config.developer.location[lang]}</span>
+                          </div>
+                        )}
+                        <div className="absolute -bottom-2 -right-2"><AppLogo logoUrl={config.appInfo.logoUrl} size="md" /></div>
+                      </div>
+                    </div>
+                    <div className="md:col-span-8 space-y-4 text-center md:text-left">
+                      <div>
+                        <h3 className="text-2xl font-extrabold text-white">{config.developer.name}</h3>
+                        <p className="text-sm font-semibold text-sky-400">{config.developer.role[lang]}</p>
+                        <p className="text-xs text-slate-400 mt-1.5 inline-flex items-center gap-1">
+                          <Icon name="pin" className="w-3.5 h-3.5 text-sky-400" /> {config.developer.location[lang]} • {config.developer.institution}
+                        </p>
+                      </div>
+                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{config.developer.bio[lang]}</p>
+                      <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
+                        <a href={config.developer.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">
+                          <Icon name="message" className="w-4 h-4" />
+                          {lang === 'hi' ? 'WhatsApp Channel से जुड़ें' : 'Join WhatsApp Channel'}
+                          <Icon name="external" className="w-3.5 h-3.5" />
+                        </a>
+                        <a href={`mailto:${config.developer.email}`} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 border border-sky-400/35 text-white font-bold text-sm">
+                          <Icon name="mail" className="w-4 h-4 text-sky-400" />
+                          {lang === 'hi' ? 'डेवलपर से संपर्क करें' : 'Contact Developer'}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Final CTA */}
+              <section className="py-16">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6">
+                  <div className="rounded-[2.2rem] p-8 sm:p-14 text-center bg-gradient-to-br from-[#0E1E4A] via-[#0A1538] to-[#060C1F] border border-sky-400/35 space-y-5">
+                    <AppLogo logoUrl={config.appInfo.logoUrl} size="lg" className="mx-auto" />
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+                      {lang === 'hi' ? 'शुरुआत करें स्मार्ट लर्निंग की!' : 'Start Your Smart Learning Journey!'}
+                    </h2>
+                    <p className="text-slate-300 text-sm sm:text-base">{config.appInfo.tagline[lang]}</p>
+                    <a href={config.appInfo.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl">
+                      <Icon name="download" className="w-5 h-5" /> Download on Indus Appstore <Icon name="external" className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </section>
+            </main>
+
+            {/* Footer */}
+            <footer className="bg-[#04070F] border-t border-sky-400/15 pt-14 pb-8">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+                  <div className="lg:col-span-4 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <AppLogo logoUrl={config.appInfo.logoUrl} size="md" />
+                      <div>
+                        <h3 className="text-base font-extrabold text-white">{config.appInfo.appName}</h3>
+                        <p className="text-xs text-sky-400">{config.appInfo.tagline[lang]}</p>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed">{config.appInfo.heroSubtext[lang]}</p>
+                  </div>
+
+                  <div className="lg:col-span-2 space-y-2 text-sm">
+                    <h4 className="text-xs font-bold uppercase text-sky-400 mb-3">{lang === 'hi' ? 'एक्सप्लोर' : 'Explore'}</h4>
+                    {[['home','होम','Home'],['features','फीचर्स','Features'],['about','परिचय','About'],['demo-video','डेमो वीडियो','Demo Video'],['developer','डेवलपर','Developer']].map(([id, hi, en]) => (
+                      <button key={id} type="button" onClick={() => goSection(id)} className="block text-slate-400 hover:text-sky-300">{lang === 'hi' ? hi : en}</button>
+                    ))}
+                  </div>
+
+                  <div className="lg:col-span-3 space-y-2 text-sm">
+                    <h4 className="text-xs font-bold uppercase text-sky-400 mb-3">{lang === 'hi' ? 'संसाधन' : 'Resources'}</h4>
+                    <button type="button" onClick={() => goSection('announcements')} className="block text-slate-400 hover:text-sky-300">{lang === 'hi' ? 'घोषणाएँ व अपडेट्स' : 'Announcements & Updates'}</button>
+                    <button type="button" onClick={() => setLegalModal('privacy')} className="block text-slate-400 hover:text-sky-300">{lang === 'hi' ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy'}</button>
+                    <button type="button" onClick={() => setLegalModal('terms')} className="block text-slate-400 hover:text-sky-300">{lang === 'hi' ? 'नियम एवं शर्तें (Terms)' : 'Terms & Conditions'}</button>
+                    <button type="button" onClick={() => setView('admin')} className="block text-slate-400 hover:text-sky-300">Admin Control Room</button>
+                  </div>
+
+                  <div className="lg:col-span-3 space-y-2.5 text-sm">
+                    <h4 className="text-xs font-bold uppercase text-sky-400 mb-3">{lang === 'hi' ? 'संपर्क' : 'Contact'}</h4>
+                    <a href={`mailto:${config.developer.email}`} className="flex items-center gap-2 text-slate-300 hover:text-sky-300 break-all">
+                      <Icon name="mail" className="w-4 h-4 text-sky-400 shrink-0" /> {config.developer.email}
+                    </a>
+                    <a href={config.developer.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold">
+                      <Icon name="message" className="w-4 h-4 shrink-0" /> WhatsApp Channel <Icon name="external" className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+                <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                  <p>© {new Date().getFullYear()} {config.appInfo.appName}.</p>
+                  <p>{lang === 'hi' ? `${config.developer.name} द्वारा निर्मित` : `Built by ${config.developer.name}`}</p>
+                </div>
+              </div>
+            </footer>
+
+            {backTop && (
+              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed bottom-5 right-5 z-40 p-3 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 shadow-xl">
+                <Icon name="arrowUp" className="w-5 h-5" />
+              </button>
+            )}
+
+            {/* Feature Modal */}
+            <FeatureModal feature={activeFeature} lang={lang} downloadUrl={config.appInfo.downloadUrl} onClose={() => setActiveFeature(null)} />
+
+            {/* Announcement Modal */}
+            {activeAnnouncement && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" onClick={() => setActiveAnnouncement(null)}>
+                <div className="w-full max-w-2xl rounded-3xl bg-[#070D1D] border border-sky-400/30 p-6 space-y-4" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex justify-between items-start gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300">{activeAnnouncement.version} • {activeAnnouncement.date}</span>
+                      <h3 className="text-xl font-extrabold text-white mt-2">{activeAnnouncement.title[lang]}</h3>
+                    </div>
+                    <button type="button" onClick={() => setActiveAnnouncement(null)} className="p-2 rounded-xl bg-slate-800"><Icon name="x" className="w-5 h-5" /></button>
+                  </div>
+                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line">{activeAnnouncement.content[lang]}</p>
+                  <div className="flex justify-end pt-2">
+                    <button type="button" onClick={() => setActiveAnnouncement(null)} className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold">
+                      {lang === 'hi' ? 'वापस जाएँ' : 'Close'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Lightbox Modal */}
+            {lightboxIdx !== null && config.screenshots[lightboxIdx] && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md" onClick={() => setLightboxIdx(null)}>
+                <div className="relative flex flex-col items-center max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+                  <button type="button" onClick={() => setLightboxIdx(null)} className="self-end mb-2 p-2 rounded-full bg-slate-800 text-white"><Icon name="x" className="w-5 h-5" /></button>
+                  <div className="flex items-center gap-3">
+                    <button type="button" onClick={() => setLightboxIdx((lightboxIdx - 1 + config.screenshots.length) % config.screenshots.length)} className="p-2.5 rounded-full bg-slate-800 text-white"><Icon name="chevronLeft" className="w-5 h-5" /></button>
+                    <div className="w-[260px] aspect-[9/19] rounded-[2.4rem] p-2 bg-slate-800 border border-sky-400/30">
+                      <div className="w-full h-full rounded-[1.9rem] overflow-hidden bg-[#090D16]">
+                        {config.screenshots[lightboxIdx].imageUrl ? (
+                          <img src={config.screenshots[lightboxIdx].imageUrl} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <BuiltinPhoneScreen screen={config.screenshots[lightboxIdx].builtinScreen || 'home'} />
+                        )}
+                      </div>
+                    </div>
+                    <button type="button" onClick={() => setLightboxIdx((lightboxIdx + 1) % config.screenshots.length)} className="p-2.5 rounded-full bg-slate-800 text-white"><Icon name="chevronRight" className="w-5 h-5" /></button>
+                  </div>
+                  <h4 className="mt-4 font-bold text-white">{config.screenshots[lightboxIdx].title[lang]}</h4>
+                  <p className="text-xs text-slate-300 mt-1 text-center">{config.screenshots[lightboxIdx].caption[lang]}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Legal Modal */}
+            {legalModal && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" onClick={() => setLegalModal(null)}>
+                <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#070D1D] border border-sky-400/30 p-6 space-y-4" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+                    <h3 className="text-lg font-bold text-white">
+                      {legalModal === 'privacy' ? (lang === 'hi' ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy') : (lang === 'hi' ? 'नियम एवं शर्तें (Terms & Conditions)' : 'Terms & Conditions')}
+                    </h3>
+                    <button type="button" onClick={() => setLegalModal(null)} className="p-2 rounded-xl bg-slate-800"><Icon name="x" className="w-5 h-5" /></button>
+                  </div>
+                  <div className="text-slate-300 text-sm leading-7 whitespace-pre-line">
+                    {legalModal === 'privacy' ? config.legal.privacyPolicy[lang] : config.legal.termsAndConditions[lang]}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
+```
+
+### Next Steps Once Opened
+- Click **EN / हिंदी** in the top bar to verify seamless bilingual translation.
+- Click any of the **6 Feature Cards** to test the interactive live previews (AI Q&A, Smart Scan simulator, Voice Explain player, Translation switcher, Mini-Quiz, Knowledge Lab).
+- Click **Admin** in the top navigation bar to upload your `NS` logo, your portrait photo, your app screenshots, and paste your `.mp4` demo video link directly with zero coding required.
